@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Legal Document Summarizer</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>Legal Document Summarizer</h1>
+    <p class="sub">Abstractive summarization with BART (encoder–decoder) · map-reduce chunking · faithfulness check</p>
+  </div>
+  <span id="status" class="pill">Connecting…</span>
+</header>
+
+<main>
+  <section class="card">
+    <div class="row between">
+      <h2>Source document</h2>
+      <div class="row">
+        <button class="ghost" id="sampleBtn" type="button">Load sample</button>
+        <label class="ghost btn">Upload .txt / .pdf<input id="file" type="file" accept=".txt,.pdf" hidden></label>
+      </div>
+    </div>
+    <textarea id="source" placeholder="Paste a contract, policy, or compliance notice here…"></textarea>
+    <div class="meta"><span id="srcCount">0 words</span></div>
+
+    <div class="controls">
+      <label>Target compression: <b id="compVal">30%</b>
+        <input id="comp" type="range" min="10" max="60" value="30">
+      </label>
+      <details>
+        <summary>Optional reference summary (for ROUGE)</summary>
+        <textarea id="reference" rows="3" placeholder="Paste a human-written summary to score ROUGE-1/2/L…"></textarea>
+      </details>
+      <button id="go" class="primary" type="button">Summarize</button>
+    </div>
+  </section>
+
+  <section class="card" id="resultCard" hidden>
+    <h2>Summary</h2>
+    <p id="summary" class="summary"></p>
+    <div class="actions"><button class="ghost" id="copy" type="button">Copy</button>
+      <button class="ghost" id="download" type="button">Download .txt</button></div>
+
+    <div class="stats" id="stats"></div>
+
+    <h3>Faithfulness check</h3>
+    <p class="hint">Amounts, dates and named parties in the summary are checked against the source. Anything not found is flagged.</p>
+    <div id="faith"></div>
+
+    <div id="rougeBox" hidden>
+      <h3>ROUGE (F-measure)</h3>
+      <div class="stats" id="rouge"></div>
+    </div>
+
+    <details>
+      <summary>Pipeline trace (for the dry run)</summary>
+      <div id="trace"></div>
+    </details>
+  </section>
+
+  <p id="error" class="error" hidden></p>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>
